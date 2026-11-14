@@ -1,0 +1,45 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Category {
+  id           Int           @id @default(autoincrement())
+  name         String
+  type         String        // "income" atau "expense"
+  createdAt    DateTime      @default(now())
+  transactions Transaction[]
+  budgets      Budget[]
+
+  @@unique([name, type])
+}
+
+model Transaction {
+  id          Int      @id @default(autoincrement())
+  name        String
+  amount      Int      // Rupiah bulat
+  type        String   // "income" atau "expense"
+  date        DateTime
+  description String?
+  createdAt   DateTime @default(now())
+  categoryId  Int
+  category    Category @relation(fields: [categoryId], references: [id])
+
+  @@index([date])
+  @@index([categoryId])
+}
+
+model Budget {
+  id         Int      @id @default(autoincrement())
+  month      String   // format "2026-11"
+  amount     Int      // batas Rupiah
+  createdAt  DateTime @default(now())
+  categoryId Int
+  category   Category @relation(fields: [categoryId], references: [id])
+
+  @@unique([categoryId, month])
+}
