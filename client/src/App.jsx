@@ -1,22 +1,25 @@
-import { useEffect, useState } from 'react'
-import axios from 'axios'
+import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import MainLayout from './layouts/MainLayout'
+import Dashboard from './pages/Dashboard'
+import Transactions from './pages/Transactions'
+import Categories from './pages/Categories'
+import Budgets from './pages/Budgets'
+import Reports from './pages/Reports'
 
 function App() {
-  const [status, setStatus] = useState('memuat...')
-
-  useEffect(() => {
-    axios.get('/api/health')
-      .then((res) => setStatus(res.data.status))
-      .catch(() => setStatus('gagal terhubung'))
-  }, [])
-
   return (
-    <div className="p-8">
-      <h1 className="text-3xl font-bold text-blue-600">FinTrack</h1>
-      <p className="mt-2">Status backend: {status}</p>
-    </div>
+    <BrowserRouter>
+      <Routes>
+        <Route element={<MainLayout />}>
+          <Route path="/" element={<Dashboard />} />
+          <Route path="/transactions" element={<Transactions />} />
+          <Route path="/categories" element={<Categories />} />
+          <Route path="/budgets" element={<Budgets />} />
+          <Route path="/reports" element={<Reports />} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
   )
 }
 
 export default App
-
