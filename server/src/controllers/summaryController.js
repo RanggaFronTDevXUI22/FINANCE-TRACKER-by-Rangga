@@ -63,7 +63,6 @@ async function getByCategory(req, res, next) {
   try {
     const where = {};
     if (req.query.month) where.date = monthRange(req.query.month);
-
     const rows = await prisma.transaction.groupBy({
       by: ['categoryId', 'type'],
       where,
@@ -71,12 +70,13 @@ async function getByCategory(req, res, next) {
     });
 
     const categories = await prisma.category.findMany();
-    const nameOf = Object.fromEntries(categories.map((c) => [c.id, c.name]));
+    const nameOf = Object.fromEntries(categories.map((c) => [c.id, c]));
 
     const result = rows
       .map((r) => ({
         categoryId: r.categoryId,
-        name: nameOf[r.categoryId],
+        name: nameOf[r.categoryId].name,
+        icon: nameOf[r.categoryId].icon,
         type: r.type,
         total: r._sum.amount || 0,
       }))

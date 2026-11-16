@@ -57,7 +57,7 @@ function Reports() {
               return (
                 <li key={c.categoryId}>
                   <div className="flex justify-between text-sm">
-                    <span>{c.name}</span>
+                    <span>{c.icon} {c.name}</span>
                     <span className="font-medium">
                       {formatRupiah(c.total)} ({pct}%)
                     </span>

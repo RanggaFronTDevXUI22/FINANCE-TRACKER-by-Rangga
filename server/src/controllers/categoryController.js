@@ -14,7 +14,9 @@ function validate(body) {
   if (!TYPES.includes(body.type)) {
     throw badRequest('Type harus "income" atau "expense"');
   }
-  return { name, type: body.type };
+  const icon = typeof body.icon === 'string' ? body.icon.trim() : '';
+  if (icon.length > 16) throw badRequest('Ikon terlalu panjang');
+  return { name, type: body.type, icon };
 }
 
 async function getAll(req, res, next) {

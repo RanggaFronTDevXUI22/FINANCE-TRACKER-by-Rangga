@@ -156,7 +156,7 @@ function Transactions() {
           <option value="">Semua kategori</option>
           {categories.map((c) => (
             <option key={c.id} value={c.id}>
-              {c.name}
+              {c.icon} {c.name}
             </option>
           ))}
         </select>
@@ -211,7 +211,7 @@ function Transactions() {
                       <div className="text-xs text-gray-400">{t.description}</div>
                     )}
                   </td>
-                  <td className="px-4 py-3">{t.category.name}</td>
+                  <td className="px-4 py-3">{t.category.icon} {t.category.name}</td>
                   <td
                     className={`px-4 py-3 text-right font-medium whitespace-nowrap ${
                       t.type === 'income' ? 'text-green-600' : 'text-red-600'
@@ -284,7 +284,7 @@ function Transactions() {
                 <option value="">Pilih kategori</option>
                 {formCategories.map((c) => (
                   <option key={c.id} value={c.id}>
-                    {c.name}
+                    {c.icon} {c.name}
                   </option>
                 ))}
               </select>

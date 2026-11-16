@@ -91,7 +91,7 @@ function Dashboard() {
                 <div>
                   <p className="font-medium">{t.name}</p>
                   <p className="text-xs text-gray-400">
-                    {formatDate(t.date)} · {t.category.name}
+                    {formatDate(t.date)} · {t.category.icon} {t.category.name}
                   </p>
                 </div>
                 <span

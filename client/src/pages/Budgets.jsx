@@ -77,7 +77,7 @@ function Budgets() {
   }
 
   async function handleDelete(b) {
-    if (!window.confirm(`Hapus anggaran "${b.category.name}"?`)) return
+    if (!window.confirm(`Hapus anggaran "${b.category.icon} ${b.category.name}"?`)) return
     try {
       await api.delete(`/budgets/${b.id}`)
       toast('Berhasil dihapus')
@@ -199,7 +199,7 @@ function Budgets() {
                 <option value="">Pilih kategori</option>
                 {categories.map((c) => (
                   <option key={c.id} value={c.id}>
-                    {c.name}
+                    {c.icon} {c.name}
                   </option>
                 ))}
               </select>

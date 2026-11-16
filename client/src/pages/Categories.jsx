@@ -2,8 +2,9 @@ import { useEffect, useState } from 'react'
 import api, { getErrorMessage } from '../api/client'
 import Modal from '../components/Modal'
 import { useToast } from '../components/ToastProvider'
+import EmojiPicker from '../components/EmojiPicker'
 
-const emptyForm = { name: '', type: 'expense' }
+const emptyForm = { name: '', type: 'expense', icon: '' }
 
 function Categories() {
   const toast = useToast()
@@ -41,7 +42,7 @@ function Categories() {
 
   function openEdit(c) {
     setEditingId(c.id)
-    setForm({ name: c.name, type: c.type })
+    setForm({ name: c.name, type: c.type, icon: c.icon || '' })
     setFormError('')
     setModalOpen(true)
   }
@@ -84,7 +85,7 @@ function Categories() {
           <ul className="divide-y">
             {items.map((c) => (
               <li key={c.id} className="flex items-center justify-between py-2">
-                <span>{c.name}</span>
+                <span>{c.icon} {c.name}</span>
                 <span className="space-x-3 text-sm">
                   <button onClick={() => openEdit(c)} className="text-blue-600 hover:underline">
                     Edit
@@ -140,16 +141,9 @@ function Categories() {
               />
             </div>
             <div>
-              <label className="mb-1 block text-sm font-medium">Jenis</label>
-              <select
-                value={form.type}
-                onChange={(e) => setForm({ ...form, type: e.target.value })}
-                className="w-full rounded-lg border px-3 py-2"
-              >
-                <option value="expense">Pengeluaran</option>
-                <option value="income">Pemasukan</option>
-              </select>
-            </div>
+      <label className="mb-1 block text-sm font-medium">Ikon (opsional)</label>
+      <EmojiPicker value={form.icon} onChange={(icon) => setForm({ ...form, icon })} />
+    </div>
             {formError && <p className="text-sm text-red-600">{formError}</p>}
             <div className="flex justify-end gap-2">
               <button
