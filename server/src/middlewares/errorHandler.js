@@ -3,6 +3,9 @@ function notFound(req, res) {
 }
 
 function errorHandler(err, req, res, next) {
+    if (err.type === 'entity.parse.failed') {
+    return res.status(400).json({ error: 'Format JSON tidak valid' });
+  }
   console.error(err);
 
   if (err.code === 'P2002') {
@@ -12,8 +15,9 @@ function errorHandler(err, req, res, next) {
     return res.status(404).json({ error: 'Data tidak ditemukan' });
   }
 
-  const status = err.status || 500;
-  res.status(status).json({ error: err.message || 'Terjadi kesalahan server' });
+    const status = err.status || 500;
+  const message = status === 500 ? 'Terjadi kesalahan server' : err.message;
+  res.status(status).json({ error: message });
 }
 
 module.exports = { notFound, errorHandler };
