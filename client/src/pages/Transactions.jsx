@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import api, { getErrorMessage } from '../api/client'
 import Modal from '../components/Modal'
 import { formatRupiah, formatDate, toInputDate } from '../utils/format'
+import { useToast } from '../components/ToastProvider'
 
 const today = () => new Date().toISOString().slice(0, 10)
 
@@ -23,6 +24,7 @@ const emptyFilter = {
 }
 
 function Transactions() {
+  const toast = useToast()
   const [items, setItems] = useState([])
   const [categories, setCategories] = useState([])
   const [filter, setFilter] = useState(emptyFilter)
@@ -97,6 +99,7 @@ function Transactions() {
         await api.post('/transactions', payload)
       }
       setModalOpen(false)
+      toast(editingId ? 'Berhasil diperbarui' : 'Berhasil ditambahkan')
       load()
     } catch (err) {
       setFormError(getErrorMessage(err))
@@ -107,9 +110,10 @@ function Transactions() {
     if (!window.confirm(`Hapus transaksi "${t.name}"?`)) return
     try {
       await api.delete(`/transactions/${t.id}`)
+      toast('Berhasil dihapus')
       load()
     } catch (err) {
-      window.alert(getErrorMessage(err))
+     toast(getErrorMessage(err), 'error')
     }
   }
 

@@ -69,7 +69,7 @@ function Dashboard() {
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={monthly}>
                 <XAxis dataKey="month" />
-                <YAxis tickFormatter={(v) => `${v / 1000}rb`} />
+                <YAxis tickFormatter={(v) => `${v / 1000000} jt`} />
                 <Tooltip formatter={(v) => formatRupiah(v)} />
                 <Legend />
                 <Bar dataKey="income" name="Pemasukan" fill="#16a34a" />

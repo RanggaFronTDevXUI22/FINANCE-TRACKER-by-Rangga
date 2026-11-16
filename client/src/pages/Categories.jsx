@@ -1,10 +1,12 @@
 import { useEffect, useState } from 'react'
 import api, { getErrorMessage } from '../api/client'
 import Modal from '../components/Modal'
+import { useToast } from '../components/ToastProvider'
 
 const emptyForm = { name: '', type: 'expense' }
 
 function Categories() {
+  const toast = useToast()
   const [categories, setCategories] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
@@ -53,6 +55,7 @@ function Categories() {
         await api.post('/categories', form)
       }
       setModalOpen(false)
+      toast(editingId ? 'Berhasil diperbarui' : 'Berhasil ditambahkan')
       load()
     } catch (err) {
       setFormError(getErrorMessage(err))
@@ -63,9 +66,10 @@ function Categories() {
     if (!window.confirm(`Hapus kategori "${c.name}"?`)) return
     try {
       await api.delete(`/categories/${c.id}`)
+      toast('Berhasil dihapus')
       load()
     } catch (err) {
-      window.alert(getErrorMessage(err))
+      toast(getErrorMessage(err), 'error')
     }
   }
 

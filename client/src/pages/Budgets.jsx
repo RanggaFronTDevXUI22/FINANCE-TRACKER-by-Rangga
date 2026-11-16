@@ -2,10 +2,12 @@ import { useEffect, useState } from 'react'
 import api, { getErrorMessage } from '../api/client'
 import Modal from '../components/Modal'
 import { formatRupiah } from '../utils/format'
+import { useToast } from '../components/ToastProvider'
 
 const currentMonth = () => new Date().toISOString().slice(0, 7)
 
 function Budgets() {
+  const toast = useToast()
   const [month, setMonth] = useState(currentMonth())
   const [budgets, setBudgets] = useState([])
   const [categories, setCategories] = useState([])
@@ -67,6 +69,7 @@ function Budgets() {
         })
       }
       setModalOpen(false)
+      toast(editingId ? 'Berhasil diperbarui' : 'Berhasil ditambahkan')
       load()
     } catch (err) {
       setFormError(getErrorMessage(err))
@@ -77,9 +80,10 @@ function Budgets() {
     if (!window.confirm(`Hapus anggaran "${b.category.name}"?`)) return
     try {
       await api.delete(`/budgets/${b.id}`)
+      toast('Berhasil dihapus')
       load()
     } catch (err) {
-      window.alert(getErrorMessage(err))
+      toast(getErrorMessage(err), 'error')
     }
   }
 

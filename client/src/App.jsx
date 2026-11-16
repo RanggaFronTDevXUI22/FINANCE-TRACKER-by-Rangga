@@ -5,9 +5,11 @@ import Transactions from './pages/Transactions'
 import Categories from './pages/Categories'
 import Budgets from './pages/Budgets'
 import Reports from './pages/Reports'
+import { ToastProvider } from './components/ToastProvider'
 
 function App() {
   return (
+  <ToastProvider>
     <BrowserRouter>
       <Routes>
         <Route element={<MainLayout />}>
@@ -19,6 +21,7 @@ function App() {
         </Route>
       </Routes>
     </BrowserRouter>
+  </ToastProvider>
   )
 }
 
