@@ -95,7 +95,8 @@ function Dashboard() {
                   </p>
                 </div>
                 <span
-                  className={`font-medium ${
+                  className={`font-medium 
+                    ${
                     t.type === 'income' ? 'text-green-600' : 'text-red-600'
                   }`}
                 >

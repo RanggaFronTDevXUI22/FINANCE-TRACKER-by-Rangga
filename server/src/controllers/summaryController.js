@@ -1,3 +1,4 @@
+
 const prisma = require('../utils/prisma');
 
 function badRequest(message) {
@@ -58,4 +59,33 @@ async function getMonthly(req, res, next) {
   }
 }
 
-module.exports = { getSummary, getMonthly };
+async function getByCategory(req, res, next) {
+  try {
+    const where = {};
+    if (req.query.month) where.date = monthRange(req.query.month);
+
+    const rows = await prisma.transaction.groupBy({
+      by: ['categoryId', 'type'],
+      where,
+      _sum: { amount: true },
+    });
+
+    const categories = await prisma.category.findMany();
+    const nameOf = Object.fromEntries(categories.map((c) => [c.id, c.name]));
+
+    const result = rows
+      .map((r) => ({
+        categoryId: r.categoryId,
+        name: nameOf[r.categoryId],
+        type: r.type,
+        total: r._sum.amount || 0,
+      }))
+      .sort((a, b) => b.total - a.total);
+
+    res.json(result);
+  } catch (err) {
+    next(err);
+  }
+}
+
+module.exports = { getSummary, getMonthly, getByCategory };
