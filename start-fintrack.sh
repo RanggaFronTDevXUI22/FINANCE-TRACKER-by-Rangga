@@ -11,4 +11,5 @@ if ! curl -s http://127.0.0.1:3000/api/health > /dev/null; then
   done
 fi
 
+"$APP_DIR/backup-fintrack.sh" > /dev/null 2>&1
 xdg-open http://localhost:3000
