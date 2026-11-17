@@ -1,22 +1,5 @@
-
 const prisma = require('../utils/prisma');
-
-function badRequest(message) {
-  const err = new Error(message);
-  err.status = 400;
-  return err;
-}
-
-function monthRange(month) {
-  if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(month)) {
-    throw badRequest('Format month harus YYYY-MM');
-  }
-  const [y, m] = month.split('-').map(Number);
-  return {
-    gte: new Date(Date.UTC(y, m - 1, 1)),
-    lt: new Date(Date.UTC(y, m, 1)),
-  };
-}
+const { monthRange } = require('../utils/helpers');
 
 async function getSummary(req, res, next) {
   try {

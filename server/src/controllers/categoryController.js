@@ -1,12 +1,7 @@
 const prisma = require('../utils/prisma');
+const { badRequest, parseId } = require('../utils/helpers');
 
 const TYPES = ['income', 'expense'];
-
-function badRequest(message) {
-  const err = new Error(message);
-  err.status = 400;
-  return err;
-}
 
 function validate(body) {
   const name = typeof body.name === 'string' ? body.name.trim() : '';
@@ -34,8 +29,7 @@ async function getAll(req, res, next) {
 
 async function getOne(req, res, next) {
   try {
-    const id = Number(req.params.id);
-    if (!Number.isInteger(id)) throw badRequest('ID tidak valid');
+    const id = parseId(req.params.id);
     const data = await prisma.category.findUnique({ where: { id } });
     if (!data) return res.status(404).json({ error: 'Kategori tidak ditemukan' });
     res.json(data);

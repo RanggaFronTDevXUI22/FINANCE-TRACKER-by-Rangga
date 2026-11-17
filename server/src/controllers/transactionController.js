@@ -1,18 +1,7 @@
 const prisma = require('../utils/prisma');
+const { badRequest, parseId, checkMonth, monthRange } = require('../utils/helpers');
 
 const TYPES = ['income', 'expense'];
-
-function badRequest(message) {
-  const err = new Error(message);
-  err.status = 400;
-  return err;
-}
-
-function parseId(value) {
-  const id = Number(value);
-  if (!Number.isInteger(id)) throw badRequest('ID tidak valid');
-  return id;
-}
 
 async function validate(body) {
   const name = typeof body.name === 'string' ? body.name.trim() : '';
