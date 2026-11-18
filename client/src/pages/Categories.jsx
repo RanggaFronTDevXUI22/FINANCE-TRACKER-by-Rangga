@@ -77,7 +77,7 @@ function Categories() {
   function renderGroup(title, type) {
     const items = categories.filter((c) => c.type === type)
     return (
-      <div className="rounded-xl border bg-white p-4">
+      <div className="card">
         <h3 className="mb-3 font-semibold">{title}</h3>
         {items.length === 0 ? (
           <p className="text-sm text-gray-400">Belum ada kategori.</p>
@@ -108,7 +108,7 @@ function Categories() {
         <h2 className="text-xl font-semibold">Kategori</h2>
         <button
           onClick={openAdd}
-          className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700"
+          className="btn-secondary px-4 py-2 text-sm font-medium text-white hover:bg-blue-700"
         >
           + Tambah
         </button>
@@ -135,7 +135,7 @@ function Categories() {
               <input
                 value={form.name}
                 onChange={(e) => setForm({ ...form, name: e.target.value })}
-                className="w-full rounded-lg border px-3 py-2"
+                className="input w-full"
                 placeholder="mis. Makanan"
                 autoFocus
               />
@@ -149,13 +149,13 @@ function Categories() {
               <button
                 type="button"
                 onClick={() => setModalOpen(false)}
-                className="rounded-lg border px-4 py-2 text-sm"
+                className="btn-secondary"
               >
                 Batal
               </button>
               <button
                 type="submit"
-                className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white"
+                className="btn-secondary px-4 py-2 text-sm font-medium text-white"
               >
                 Simpan
               </button>

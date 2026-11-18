@@ -125,24 +125,24 @@ function Transactions() {
         <h2 className="text-xl font-semibold">Transaksi</h2>
         <button
           onClick={openAdd}
-          className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700"
+          className="btn-secondary px-4 py-2 text-sm font-medium text-white hover:bg-blue-700"
         >
           + Tambah
         </button>
       </div>
 
       {/* Filter */}
-      <div className="mb-4 grid gap-3 rounded-xl border bg-white p-4 md:grid-cols-5">
+      <div className="mb-4 grid gap-3 card md:grid-cols-5">
         <input
           value={filter.search}
           onChange={(e) => setFilter({ ...filter, search: e.target.value })}
           placeholder="Cari nama..."
-          className="rounded-lg border px-3 py-2 text-sm"
+          className="input"
         />
         <select
           value={filter.type}
           onChange={(e) => setFilter({ ...filter, type: e.target.value })}
-          className="rounded-lg border px-3 py-2 text-sm"
+          className="input"
         >
           <option value="">Semua jenis</option>
           <option value="income">Pemasukan</option>
@@ -151,7 +151,7 @@ function Transactions() {
         <select
           value={filter.categoryId}
           onChange={(e) => setFilter({ ...filter, categoryId: e.target.value })}
-          className="rounded-lg border px-3 py-2 text-sm"
+          className="input"
         >
           <option value="">Semua kategori</option>
           {categories.map((c) => (
@@ -164,13 +164,13 @@ function Transactions() {
           type="date"
           value={filter.startDate}
           onChange={(e) => setFilter({ ...filter, startDate: e.target.value })}
-          className="rounded-lg border px-3 py-2 text-sm"
+          className="input"
         />
         <input
           type="date"
           value={filter.endDate}
           onChange={(e) => setFilter({ ...filter, endDate: e.target.value })}
-          className="rounded-lg border px-3 py-2 text-sm"
+          className="input"
         />
       </div>
       <button
@@ -246,7 +246,7 @@ function Transactions() {
               <select
                 value={form.type}
                 onChange={(e) => setForm({ ...form, type: e.target.value, categoryId: '' })}
-                className="w-full rounded-lg border px-3 py-2"
+                className="input w-full"
               >
                 <option value="expense">Pengeluaran</option>
                 <option value="income">Pemasukan</option>
@@ -257,7 +257,7 @@ function Transactions() {
               <input
                 value={form.name}
                 onChange={(e) => setForm({ ...form, name: e.target.value })}
-                className="w-full rounded-lg border px-3 py-2"
+                className="input w-full"
                 placeholder="mis. Makan siang"
                 autoFocus
               />
@@ -270,7 +270,7 @@ function Transactions() {
                 step="1"
                 value={form.amount}
                 onChange={(e) => setForm({ ...form, amount: e.target.value })}
-                className="w-full rounded-lg border px-3 py-2"
+                className="input w-full"
                 placeholder="25000"
               />
             </div>
@@ -279,7 +279,7 @@ function Transactions() {
               <select
                 value={form.categoryId}
                 onChange={(e) => setForm({ ...form, categoryId: e.target.value })}
-                className="w-full rounded-lg border px-3 py-2"
+                className="input w-full"
               >
                 <option value="">Pilih kategori</option>
                 {formCategories.map((c) => (
@@ -295,7 +295,7 @@ function Transactions() {
                 type="date"
                 value={form.date}
                 onChange={(e) => setForm({ ...form, date: e.target.value })}
-                className="w-full rounded-lg border px-3 py-2"
+                className="input w-full"
               />
             </div>
             <div>
@@ -303,7 +303,7 @@ function Transactions() {
               <input
                 value={form.description}
                 onChange={(e) => setForm({ ...form, description: e.target.value })}
-                className="w-full rounded-lg border px-3 py-2"
+                className="input w-full"
               />
             </div>
             {formError && <p className="text-sm text-red-600">{formError}</p>}
@@ -311,13 +311,13 @@ function Transactions() {
               <button
                 type="button"
                 onClick={() => setModalOpen(false)}
-                className="rounded-lg border px-4 py-2 text-sm"
+                className="btn-secondary"
               >
                 Batal
               </button>
               <button
                 type="submit"
-                className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white"
+                className="btn-secondary px-4 py-2 text-sm font-medium text-white"
               >
                 Simpan
               </button>

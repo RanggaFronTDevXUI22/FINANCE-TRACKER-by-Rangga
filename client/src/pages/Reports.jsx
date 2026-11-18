@@ -46,7 +46,7 @@ function Reports() {
     const items = byCategory.filter((c) => c.type === type)
     const total = items.reduce((s, c) => s + c.total, 0)
     return (
-      <div className="rounded-xl border bg-white p-4">
+      <div className="card">
         <h3 className="mb-3 font-semibold">{title}</h3>
         {items.length === 0 ? (
           <p className="text-sm text-gray-400">Belum ada data.</p>
@@ -83,7 +83,7 @@ function Reports() {
             type="month"
             value={month}
             onChange={(e) => setMonth(e.target.value)}
-            className="rounded-lg border px-3 py-2 text-sm"
+            className="input"
           />
           {month && (
             <button onClick={() => setMonth('')} className="text-sm text-blue-600 hover:underline">
@@ -103,21 +103,21 @@ function Reports() {
           </p>
 
           <div className="grid gap-4 md:grid-cols-3">
-            <div className="rounded-xl border bg-white p-4">
+            <div className="card">
               <p className="text-sm text-gray-500">Pemasukan</p>
               <p className="mt-1 text-xl font-bold text-green-600">{formatRupiah(summary.income)}</p>
             </div>
-            <div className="rounded-xl border bg-white p-4">
+            <div className="card">
               <p className="text-sm text-gray-500">Pengeluaran</p>
               <p className="mt-1 text-xl font-bold text-red-600">{formatRupiah(summary.expense)}</p>
             </div>
-            <div className="rounded-xl border bg-white p-4">
+            <div className="card">
               <p className="text-sm text-gray-500">Saldo</p>
               <p className="mt-1 text-xl font-bold text-blue-600">{formatRupiah(summary.balance)}</p>
             </div>
           </div>
 
-          <div className="rounded-xl border bg-white p-4">
+          <div className="card">
             <h3 className="mb-3 font-semibold">Grafik Bulanan</h3>
             {monthly.length === 0 ? (
               <p className="text-sm text-gray-400">Belum ada data.</p>

@@ -105,11 +105,11 @@ function Budgets() {
             type="month"
             value={month}
             onChange={(e) => setMonth(e.target.value)}
-            className="rounded-lg border px-3 py-2 text-sm"
+            className="input"
           />
           <button
             onClick={openAdd}
-            className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700"
+            className="btn-secondary px-4 py-2 text-sm font-medium text-white hover:bg-blue-700"
           >
             + Tambah
           </button>
@@ -128,15 +128,15 @@ function Budgets() {
       {!loading && !error && budgets.length > 0 && (
         <>
           <div className="mb-4 grid gap-4 md:grid-cols-3">
-            <div className="rounded-xl border bg-white p-4">
+            <div className="card">
               <p className="text-sm text-gray-500">Total Anggaran</p>
               <p className="mt-1 text-xl font-bold text-blue-600">{formatRupiah(totalBudget)}</p>
             </div>
-            <div className="rounded-xl border bg-white p-4">
+            <div className="card">
               <p className="text-sm text-gray-500">Terpakai</p>
               <p className="mt-1 text-xl font-bold text-red-600">{formatRupiah(totalUsed)}</p>
             </div>
-            <div className="rounded-xl border bg-white p-4">
+            <div className="card">
               <p className="text-sm text-gray-500">Sisa</p>
               <p className="mt-1 text-xl font-bold text-green-600">
                 {formatRupiah(totalBudget - totalUsed)}
@@ -148,7 +148,7 @@ function Budgets() {
             {budgets.map((b) => {
               const pct = Math.round((b.used / b.amount) * 100)
               return (
-                <div key={b.id} className="rounded-xl border bg-white p-4">
+                <div key={b.id} className="card">
                   <div className="mb-2 flex items-center justify-between">
                     <span className="font-medium">{b.category.name}</span>
                     <span className="space-x-3 text-sm">
@@ -194,7 +194,7 @@ function Budgets() {
                 value={form.categoryId}
                 onChange={(e) => setForm({ ...form, categoryId: e.target.value })}
                 disabled={!!editing}
-                className="w-full rounded-lg border px-3 py-2 disabled:bg-gray-100"
+                className="input w-full disabled:bg-gray-100"
               >
                 <option value="">Pilih kategori</option>
                 {categories.map((c) => (
@@ -212,7 +212,7 @@ function Budgets() {
                 step="1"
                 value={form.amount}
                 onChange={(e) => setForm({ ...form, amount: e.target.value })}
-                className="w-full rounded-lg border px-3 py-2"
+                className="input w-full"
                 placeholder="1500000"
                 autoFocus
               />
@@ -222,13 +222,13 @@ function Budgets() {
               <button
                 type="button"
                 onClick={() => setModalOpen(false)}
-                className="rounded-lg border px-4 py-2 text-sm"
+                className="btn-secondary"
               >
                 Batal
               </button>
               <button
                 type="submit"
-                className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white"
+                className="btn-secondary px-4 py-2 text-sm font-medium text-white"
               >
                 Simpan
               </button>

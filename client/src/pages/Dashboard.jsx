@@ -62,7 +62,7 @@ function Dashboard() {
       <Card title="Total Pengeluaran" value={summary.expense} color="text-red-600" />
     </div>
 
-      <div className="rounded-xl border bg-white p-4">
+      <div className="card">
         <h3 className="mb-3 font-semibold">Pemasukan vs Pengeluaran per Bulan</h3>
         {monthly.length === 0 ? (
           <p className="text-sm text-gray-400">Belum ada data.</p>
@@ -82,7 +82,7 @@ function Dashboard() {
         )}
       </div>
 
-      <div className="rounded-xl border bg-white p-4">
+      <div className="card">
         <h3 className="mb-3 font-semibold">Transaksi Terbaru</h3>
         {recent.length === 0 ? (
           <p className="text-sm text-gray-400">Belum ada transaksi.</p>
