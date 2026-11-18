@@ -11,11 +11,13 @@ import {
 import api, { getErrorMessage } from '../api/client'
 import { formatRupiah, formatDate } from '../utils/format'
 
-function Card({ title, value, color }) {
+function Card({ title, value, color, className = '' }) {
   return (
-    <div className="rounded-xl border bg-white p-4">
-      <p className="text-sm text-gray-500">{title}</p>
-      <p className={`mt-1 text-2xl font-bold ${color}`}>{formatRupiah(value)}</p>
+    <div className={`rounded-xl border bg-white p-3 md:p-4 ${className}`}>
+      <p className="text-xs text-gray-500 md:text-sm">{title}</p>
+      <p className={`mt-1 text-lg font-bold md:text-xl lg:text-2xl ${color}`}>
+        {formatRupiah(value)}
+      </p>
     </div>
   )
 }
@@ -54,18 +56,18 @@ function Dashboard() {
     <div className="space-y-6">
       <h2 className="text-xl font-semibold">Dashboard</h2>
 
-      <div className="grid gap-4 md:grid-cols-3">
-        <Card title="Total Saldo" value={summary.balance} color="text-blue-600" />
-        <Card title="Total Pemasukan" value={summary.income} color="text-green-600" />
-        <Card title="Total Pengeluaran" value={summary.expense} color="text-red-600" />
-      </div>
+      <div className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4">
+      <Card title="Total Saldo" value={summary.balance} color="text-blue-600" className="col-span-2 md:col-span-1" />
+      <Card title="Total Pemasukan" value={summary.income} color="text-green-600" />
+      <Card title="Total Pengeluaran" value={summary.expense} color="text-red-600" />
+    </div>
 
       <div className="rounded-xl border bg-white p-4">
         <h3 className="mb-3 font-semibold">Pemasukan vs Pengeluaran per Bulan</h3>
         {monthly.length === 0 ? (
           <p className="text-sm text-gray-400">Belum ada data.</p>
         ) : (
-          <div className="h-72">
+          <div className="h-56md:h-72">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={monthly}>
                 <XAxis dataKey="month" />

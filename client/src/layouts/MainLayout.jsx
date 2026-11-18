@@ -51,15 +51,16 @@ function MainLayout() {
 
       <div className="min-w-0 flex-1">
         <header className="sticky top-0 z-20 flex items-center gap-3 border-b bg-white px-4 py-3 md:px-6">
-          <button
-          className="rounded border px-3 py-1 text-lg leading-none md:hidden"
-          onClick={() => setOpen(true)}
-          aria-label="Buka menu"
-        >
-          ☰
-        </button>
-          <span className="text-sm text-gray-500">Personal Finance Manager</span>
-        </header>
+      <button
+        className="rounded border px-3 py-1 text-lg leading-none md:hidden"
+        onClick={() => setOpen(true)}
+        aria-label="Buka menu"
+      >
+        ☰
+      </button>
+      <span className="font-semibold text-blue-600 md:hidden">FinTrack</span>
+      <span className="hidden text-sm text-gray-500 md:inline">Personal Finance Manager</span>
+      </header>
         <main className="p-4 md:p-6">
           <Outlet />
         </main>
