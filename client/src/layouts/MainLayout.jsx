@@ -1,5 +1,6 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { NavLink, Outlet } from 'react-router-dom'
+
 
 const menus = [
   { to: '/', label: 'Dashboard', icon: '🏠' },
@@ -11,6 +12,51 @@ const menus = [
 
 function MainLayout() {
   const [open, setOpen] = useState(false)
+
+  const [dark, setDark] = useState(() => {
+  try {
+    const saved = localStorage.getItem('theme')
+    if (saved) return saved === 'dark'
+  } catch {
+    // abaikan
+  }
+  return window.matchMedia('(prefers-color-scheme: dark)').matches
+})
+
+function toggleTheme() {
+  const next = !dark
+  const apply = () => {
+    document.documentElement.classList.toggle('dark', next)
+    setDark(next)
+  }
+
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  if (!document.startViewTransition || reduce) {
+    apply()
+    return
+  }
+
+  const transition = document.startViewTransition(apply)
+  transition.ready.then(() => {
+    document.documentElement.animate(
+      { clipPath: ['inset(0 0 100% 0)', 'inset(0 0 0 0)'] },
+      {
+        duration: 700,
+        easing: 'ease-in-out',
+        pseudoElement: '::view-transition-new(root)',
+      }
+    )
+  })
+}
+
+useEffect(() => {
+  document.documentElement.classList.toggle('dark', dark)
+  try {
+    localStorage.setItem('theme', dark ? 'dark' : 'light')
+  } catch {
+    // abaikan
+  }
+}, [dark])
 
   const linkClass = ({ isActive }) =>
     `flex items-center gap-3 rounded-lg px-4 py-2 text-sm font-medium ${
@@ -60,6 +106,13 @@ function MainLayout() {
       </button>
       <span className="font-semibold text-blue-600 md:hidden">FinTrack</span>
       <span className="hidden text-sm text-gray-500 md:inline">Personal Finance Manager</span>
+      <button
+      onClick={toggleTheme}
+      className="ml-auto rounded border px-3 py-1 text-sm"
+      aria-label="Ganti tema"
+    >
+      {dark ? '☀️' : '🌙'}
+    </button>
       </header>
         <main className="p-4 md:p-6">
           <Outlet />
