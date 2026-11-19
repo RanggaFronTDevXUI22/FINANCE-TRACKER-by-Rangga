@@ -6,6 +6,8 @@ import Categories from './pages/Categories'
 import Budgets from './pages/Budgets'
 import Reports from './pages/Reports'
 import { ToastProvider } from './components/ToastProvider'
+import Backup from './pages/Backup'
+import Accounts from './pages/Accounts'
 
 function App() {
   return (
@@ -13,11 +15,13 @@ function App() {
     <BrowserRouter>
       <Routes>
         <Route element={<MainLayout />}>
+        <Route path="/accounts" element={<Accounts />} />
           <Route path="/" element={<Dashboard />} />
           <Route path="/transactions" element={<Transactions />} />
           <Route path="/categories" element={<Categories />} />
           <Route path="/budgets" element={<Budgets />} />
           <Route path="/reports" element={<Reports />} />
+          <Route path="/backup" element={<Backup />} />
         </Route>
       </Routes>
     </BrowserRouter>

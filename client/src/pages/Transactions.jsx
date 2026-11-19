@@ -27,6 +27,7 @@ function Transactions() {
   const toast = useToast()
   const [items, setItems] = useState([])
   const [categories, setCategories] = useState([])
+  const [accounts, setAccounts] = useState([])
   const [filter, setFilter] = useState(emptyFilter)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
@@ -54,6 +55,7 @@ function Transactions() {
 
   useEffect(() => {
     api.get('/categories').then((res) => setCategories(res.data)).catch(() => {})
+    api.get('/accounts').then((res) => setAccounts(res.data)).catch(() => {})
   }, [])
 
   useEffect(() => {
@@ -61,16 +63,20 @@ function Transactions() {
     return () => clearTimeout(t)
   }, [filter])
 
-  function openAdd() {
-    setEditingId(null)
-    setForm(emptyForm())
-    setFormError('')
-    setModalOpen(true)
-  }
+ function openAdd() {
+  setEditingId(null)
+  setForm({
+    ...emptyForm(),
+    accountId: accounts[0] ? String(accounts[0].id) : '',
+  })
+  setFormError('')
+  setModalOpen(true)
+}
 
   function openEdit(t) {
     setEditingId(t.id)
     setForm({
+      accountId: t.accountId ? String(t.accountId) : '',
       name: t.name,
       amount: String(t.amount),
       type: t.type,
@@ -85,6 +91,7 @@ function Transactions() {
   async function handleSubmit(e) {
     e.preventDefault()
     const payload = {
+     accountId: form.accountId ? String(form.accountId) : '',
       name: form.name,
       amount: Number(form.amount),
       type: form.type,
@@ -197,6 +204,7 @@ function Transactions() {
                 <th className="px-4 py-3">Tanggal</th>
                 <th className="px-4 py-3">Nama</th>
                 <th className="px-4 py-3">Kategori</th>
+                <th className="px-4 py-3">Akun</th>
                 <th className="px-4 py-3 text-right">Nominal</th>
                 <th className="px-4 py-3"></th>
               </tr>
@@ -219,6 +227,9 @@ function Transactions() {
                   >
                     {t.type === 'income' ? '+' : '-'}
                     {formatRupiah(t.amount)}
+                  </td>
+                  <td className="px-4 py-3 whitespace-nowrap">
+                    {t.account ? `${t.account.icon} ${t.account.name}` : '-'}
                   </td>
                   <td className="space-x-3 px-4 py-3 text-right whitespace-nowrap">
                     <button onClick={() => openEdit(t)} className="text-blue-600 hover:underline">
@@ -285,6 +296,20 @@ function Transactions() {
                 {formCategories.map((c) => (
                   <option key={c.id} value={c.id}>
                     {c.icon} {c.name}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div>
+              <label className="mb-1 block text-sm font-medium">Akun</label>
+              <select
+                value={form.accountId}
+                onChange={(e) => setForm({ ...form, accountId: e.target.value })}
+                className="input w-full"
+              >
+                {accounts.map((a) => (
+                  <option key={a.id} value={a.id}>
+                    {a.icon} {a.name}
                   </option>
                 ))}
               </select>

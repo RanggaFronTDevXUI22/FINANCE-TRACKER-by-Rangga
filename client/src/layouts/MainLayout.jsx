@@ -8,6 +8,8 @@ const menus = [
   { to: '/categories', label: 'Kategori', icon: '🏷️' },
   { to: '/budgets', label: 'Anggaran', icon: '🎯' },
   { to: '/reports', label: 'Laporan', icon: '📊' },
+  { to: '/backup', label: 'Cadangan', icon: '💾' },
+  { to: '/accounts', label: 'Akun', icon: '🏦' },
 ]
 
 function MainLayout() {

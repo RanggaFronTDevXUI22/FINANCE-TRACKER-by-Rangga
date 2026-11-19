@@ -108,7 +108,7 @@ function Categories() {
         <h2 className="text-xl font-semibold">Kategori</h2>
         <button
           onClick={openAdd}
-          className="btn-secondary px-4 py-2 text-sm font-medium text-white hover:bg-blue-700"
+          className="btn-primary"
         >
           + Tambah
         </button>
@@ -132,6 +132,7 @@ function Categories() {
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
               <label className="mb-1 block text-sm font-medium">Nama</label>
+              
               <input
                 value={form.name}
                 onChange={(e) => setForm({ ...form, name: e.target.value })}
@@ -140,6 +141,18 @@ function Categories() {
                 autoFocus
               />
             </div>
+            <div>
+  <label className="mb-1 block text-sm font-medium">Jenis</label>
+  <select
+    value={form.type}
+    onChange={(e) => setForm({ ...form, type: e.target.value })}
+    disabled={!!editingId}
+    className="input w-full disabled:opacity-60"
+  >
+    <option value="expense">Pengeluaran</option>
+    <option value="income">Pemasukan</option>
+  </select>
+</div>
             <div>
       <label className="mb-1 block text-sm font-medium">Ikon (opsional)</label>
       <EmojiPicker value={form.icon} onChange={(icon) => setForm({ ...form, icon })} />
@@ -155,7 +168,7 @@ function Categories() {
               </button>
               <button
                 type="submit"
-                className="btn-secondary px-4 py-2 text-sm font-medium text-white"
+                className="btn-primary"
               >
                 Simpan
               </button>
