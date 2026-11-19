@@ -10,6 +10,7 @@ const menus = [
   { to: '/reports', label: 'Laporan', icon: '📊' },
   { to: '/backup', label: 'Cadangan', icon: '💾' },
   { to: '/accounts', label: 'Akun', icon: '🏦' },
+  { to: '/goals', label: 'Target', icon: '🐷' },
 ]
 
 function MainLayout() {
