@@ -29,12 +29,22 @@ async function validate(body) {
     throw badRequest('Type transaksi harus sama dengan type kategori');
   }
 
+    let accountId = body.accountId;
+  if (accountId === undefined || accountId === null || accountId === '') {
+    const first = await prisma.account.findFirst({ orderBy: { id: 'asc' } });
+    if (!first) throw badRequest('Belum ada akun');
+    accountId = first.id;
+  }
+  if (!Number.isInteger(accountId)) throw badRequest('accountId tidak valid');
+  const account = await prisma.account.findUnique({ where: { id: accountId } });
+  if (!account) throw badRequest('Akun tidak ditemukan');
+
   const description =
     typeof body.description === 'string' && body.description.trim()
       ? body.description.trim()
       : null;
 
-  return { name, amount, type: body.type, date, description, categoryId };
+   return { name, amount, type: body.type, date, description, categoryId, accountId };
 }
 
 async function getAll(req, res, next) {
@@ -42,6 +52,7 @@ async function getAll(req, res, next) {
     const { type, categoryId, startDate, endDate, search } = req.query;
     const where = {};
 
+    if (req.query.accountId) where.accountId = parseId(req.query.accountId);
     if (TYPES.includes(type)) where.type = type;
     if (categoryId) where.categoryId = parseId(categoryId);
     if (startDate || endDate) {

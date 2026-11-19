@@ -29,9 +29,12 @@ model Transaction {
   createdAt   DateTime @default(now())
   categoryId  Int
   category    Category @relation(fields: [categoryId], references: [id])
+  accountId   Int?
+  account     Account? @relation(fields: [accountId], references: [id])
 
   @@index([date])
   @@index([categoryId])
+  @@index([accountId])
 }
 
 model Budget {
@@ -43,4 +46,29 @@ model Budget {
   category   Category @relation(fields: [categoryId], references: [id])
 
   @@unique([categoryId, month])
+}
+
+model Account {
+  id             Int           @id @default(autoincrement())
+  name           String        @unique
+  icon           String        @default("")
+  initialBalance Int           @default(0)
+  createdAt      DateTime      @default(now())
+  transactions   Transaction[]
+  transfersOut   Transfer[]    @relation("TransferFrom")
+  transfersIn    Transfer[]    @relation("TransferTo")
+}
+
+model Transfer {
+  id            Int      @id @default(autoincrement())
+  amount        Int
+  date          DateTime
+  note          String?
+  createdAt     DateTime @default(now())
+  fromAccountId Int
+  toAccountId   Int
+  fromAccount   Account  @relation("TransferFrom", fields: [fromAccountId], references: [id])
+  toAccount     Account  @relation("TransferTo", fields: [toAccountId], references: [id])
+
+  @@index([date])
 }

@@ -6,7 +6,10 @@ const { notFound, errorHandler } = require('./middlewares/errorHandler');
 const categoryRoutes = require('./routes/categoryRoutes');
 const transactionRoutes = require('./routes/transactionRoutes');
 const summaryRoutes = require('./routes/summaryRoutes');
+const accountRoutes = require('./routes/accountRoutes');
+const transferRoutes = require('./routes/transferRoutes');
 const budgetRoutes = require('./routes/budgetRoutes');
+const backupRoutes = require('./routes/backupRoutes');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -22,6 +25,9 @@ app.use('/api/categories', categoryRoutes);
 app.use('/api/transactions', transactionRoutes);
 app.use('/api/summary', summaryRoutes);
 app.use('/api/budgets', budgetRoutes);
+app.use('/api/backups', backupRoutes);
+app.use('/api/accounts', accountRoutes);
+app.use('/api/transfers', transferRoutes);
 
 const clientDist = path.join(__dirname, '../../client/dist');
 app.use(express.static(clientDist));

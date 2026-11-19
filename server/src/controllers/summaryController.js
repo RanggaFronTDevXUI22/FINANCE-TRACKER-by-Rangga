@@ -16,7 +16,12 @@ async function getSummary(req, res, next) {
     const income = sum('income');
     const expense = sum('expense');
 
-    res.json({ income, expense, balance: income - expense });
+        const initial = req.query.month
+      ? 0
+      : (await prisma.account.aggregate({ _sum: { initialBalance: true } }))._sum
+        .initialBalance || 0;
+
+    res.json({ income, expense, balance: initial + income - expense });
   } catch (err) {
     next(err);
   }
