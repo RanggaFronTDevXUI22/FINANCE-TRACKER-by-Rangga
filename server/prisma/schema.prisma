@@ -72,3 +72,25 @@ model Transfer {
 
   @@index([date])
 }
+
+model Goal {
+  id        Int           @id @default(autoincrement())
+  name      String
+  icon      String        @default("")
+  target    Int
+  deadline  DateTime?
+  createdAt DateTime      @default(now())
+  deposits  GoalDeposit[]
+}
+
+model GoalDeposit {
+  id        Int      @id @default(autoincrement())
+  amount    Int
+  date      DateTime
+  note      String?
+  createdAt DateTime @default(now())
+  goalId    Int
+  goal      Goal     @relation(fields: [goalId], references: [id], onDelete: Cascade)
+
+  @@index([goalId])
+}

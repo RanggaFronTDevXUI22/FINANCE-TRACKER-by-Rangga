@@ -10,6 +10,7 @@ const accountRoutes = require('./routes/accountRoutes');
 const transferRoutes = require('./routes/transferRoutes');
 const budgetRoutes = require('./routes/budgetRoutes');
 const backupRoutes = require('./routes/backupRoutes');
+const goalRoutes = require('./routes/goalRoutes');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -28,6 +29,7 @@ app.use('/api/budgets', budgetRoutes);
 app.use('/api/backups', backupRoutes);
 app.use('/api/accounts', accountRoutes);
 app.use('/api/transfers', transferRoutes);
+app.use('/api/goals', goalRoutes);
 
 const clientDist = path.join(__dirname, '../../client/dist');
 app.use(express.static(clientDist));
