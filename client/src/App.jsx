@@ -9,16 +9,18 @@ import { ToastProvider } from './components/ToastProvider'
 import Backup from './pages/Backup'
 import Accounts from './pages/Accounts'
 import Goals from './pages/Goal'
+import AuthGate from './components/AuthGate'
 
 function App() {
   return (
   <ToastProvider>
-    <BrowserRouter>
-      <Routes>
-        <Route element={<MainLayout />}>
-        <Route path="/accounts" element={<Accounts />} />
-          <Route path="/" element={<Dashboard />} />
-          <Route path="/transactions" element={<Transactions />} />
+    <AuthGate>
+      <BrowserRouter>
+        <Routes>
+          <Route element={<MainLayout />}>
+            <Route path="/accounts" element={<Accounts />} />
+            <Route path="/" element={<Dashboard />} />
+            <Route path="/transactions" element={<Transactions />} />
           <Route path="/categories" element={<Categories />} />
           <Route path="/budgets" element={<Budgets />} />
           <Route path="/reports" element={<Reports />} />
@@ -27,6 +29,7 @@ function App() {
         </Route>
       </Routes>
     </BrowserRouter>
+    </AuthGate>
   </ToastProvider>
   )
 }
