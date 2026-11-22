@@ -91,7 +91,7 @@ function Transactions() {
   async function handleSubmit(e) {
     e.preventDefault()
     const payload = {
-     accountId: form.accountId ? String(form.accountId) : '',
+    accountId: form.accountId ? Number(form.accountId) : undefined,
       name: form.name,
       amount: Number(form.amount),
       type: form.type,
