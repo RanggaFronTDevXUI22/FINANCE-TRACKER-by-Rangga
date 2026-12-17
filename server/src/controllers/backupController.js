@@ -1,14 +1,27 @@
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
+const { DatabaseSync } = require('node:sqlite');
 const prisma = require('../utils/prisma');
 const { badRequest } = require('../utils/helpers');
 
-const DB_FILE = path.join(__dirname, '../../prisma/dev.db');
+const SERVER_DIR = path.join(__dirname, '../..');
 const BACKUP_DIR =
   process.env.FINTRACK_BACKUP_DIR || path.join(os.homedir(), 'FinTrack-Backup');
 const NAME_RE = /^dev_\d{4}-\d{2}-\d{2}_\d{6}\.db$/;
 const KEEP = 30;
+
+function dbPath() {
+  const url = (process.env.DATABASE_URL || 'file:./dev.db').replace(/^"|"$/g, '');
+  const p = url.replace(/^file:/, '');
+  if (path.isAbsolute(p)) return p;
+
+  const fromServer = path.resolve(SERVER_DIR, p);
+  const fromPrisma = path.resolve(SERVER_DIR, 'prisma', p);
+  if (fs.existsSync(fromServer)) return fromServer;
+  if (fs.existsSync(fromPrisma)) return fromPrisma;
+  return p.startsWith('prisma') || p.startsWith('./prisma') ? fromServer : fromPrisma;
+}
 
 function stamp() {
   const d = new Date();
@@ -29,10 +42,25 @@ function listFiles() {
 }
 
 async function makeBackup(rotate = true) {
+  const sourceDb = dbPath();
+  if (!fs.existsSync(sourceDb)) {
+    throw new Error(`File database sumber tidak ditemukan: ${sourceDb}`);
+  }
+
   fs.mkdirSync(BACKUP_DIR, { recursive: true });
   const name = `dev_${stamp()}.db`;
-  const target = path.join(BACKUP_DIR, name).replace(/'/g, "''");
-  await prisma.$executeRawUnsafe(`VACUUM INTO '${target}'`);
+  const outFile = path.join(BACKUP_DIR, name);
+  fs.rmSync(outFile, { force: true });
+
+  // Snapshot atomik via node:sqlite tanpa memutus koneksi Prisma yang aktif
+  const db = new DatabaseSync(sourceDb);
+  try {
+    db.exec('PRAGMA busy_timeout = 5000;');
+    db.exec(`VACUUM INTO '${outFile.replace(/'/g, "''")}'`);
+  } finally {
+    db.close();
+  }
+
   if (rotate) {
     listFiles()
       .slice(KEEP)
@@ -41,24 +69,36 @@ async function makeBackup(rotate = true) {
   return name;
 }
 
-async function list(req, res, next) {
+function handleBackupError(res, err, fallbackMessage, actionLabel) {
+  console.error(`[Backup] ${actionLabel}:`, err);
+  const status = err.status || 500;
+  const message = status === 500 ? fallbackMessage : err.message;
+  res.status(status).json({ error: message });
+}
+
+async function list(req, res) {
   try {
     res.json({ dir: BACKUP_DIR, files: listFiles() });
   } catch (err) {
-    next(err);
+    handleBackupError(res, err, 'Gagal membaca daftar backup. Periksa log server.', 'list');
   }
 }
 
-async function create(req, res, next) {
+async function create(req, res) {
   try {
     const name = await makeBackup();
     res.status(201).json({ name });
   } catch (err) {
-    next(err);
+    handleBackupError(
+      res,
+      err,
+      'Gagal membuat backup database. Periksa izin folder backup atau log server.',
+      'create'
+    );
   }
 }
 
-async function restore(req, res, next) {
+async function restore(req, res) {
   try {
     const { name } = req.body;
     if (typeof name !== 'string' || !NAME_RE.test(name)) {
@@ -79,15 +119,29 @@ async function restore(req, res, next) {
     // simpan kondisi sekarang dulu, supaya restore bisa dibatalkan
     const safety = await makeBackup(false);
 
-    await prisma.$disconnect();
-    fs.copyFileSync(source, DB_FILE);
-    for (const ext of ['-wal', '-shm', '-journal']) {
-      fs.rmSync(DB_FILE + ext, { force: true });
+    if (typeof prisma.$disconnect === 'function') {
+      await prisma.$disconnect();
+    }
+    try {
+      const target = dbPath();
+      fs.copyFileSync(source, target);
+      for (const ext of ['-wal', '-shm', '-journal']) {
+        fs.rmSync(target + ext, { force: true });
+      }
+    } finally {
+      if (typeof prisma.$connect === 'function') {
+        await prisma.$connect();
+      }
     }
 
     res.json({ message: 'Restore berhasil', safetyBackup: safety });
   } catch (err) {
-    next(err);
+    handleBackupError(
+      res,
+      err,
+      'Gagal memulihkan database dari backup. Periksa log server.',
+      'restore'
+    );
   }
 }
 
