@@ -13,6 +13,8 @@ const menus = [
   { to: '/goals', label: 'Target', icon: '🐷' },
 ]
 
+const MORE = ['/reports', '/goals', '/accounts', '/backup']
+
 function MainLayout() {
   const [open, setOpen] = useState(false)
 
@@ -85,28 +87,32 @@ function MainLayout() {
         />
       )}
 
-      {/* Sidebar: laci di HP, tetap di layar lebar */}
-      <aside
-        className={`fixed inset-y-0 left-0 z-40 w-64 transform overflow-y-auto border-r bg-white p-4 transition-transform md:static md:w-60 md:translate-x-0 ${
-          open ? 'translate-x-0' : '-translate-x-full'
-        }`}
+            {/* Bottom navigation (HP), gaya Instagram */}
+      <nav
+        className="fixed inset-x-0 bottom-0 z-30 border-t bg-white/95 backdrop-blur md:hidden"
+        style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
       >
-        <h1 className="mb-6 text-2xl font-bold text-blue-600">FinTrack</h1>
-        <nav className="space-y-1">
-          {menus.map((m) => (
-            <NavLink
-              key={m.to}
-              to={m.to}
-              end={m.to === '/'}
-              className={linkClass}
-              onClick={() => setOpen(false)}
-            >
-              <span className="text-base">{m.icon}</span>
-              <span>{m.label}</span>
-            </NavLink>
-          ))}
-        </nav>
-      </aside>
+        <div className="grid grid-cols-5">
+          {[
+            { to: '/', label: 'Beranda', icon: '🏠', match: (p) => p === '/' },
+            { to: '/transactions', label: 'Transaksi', icon: '📋', match: (p) => p.startsWith('/transactions') },
+            { to: '/budgets', label: 'Anggaran', icon: '🎯', match: (p) => p.startsWith('/budgets') },
+            { to: '/categories', label: 'Kategori', icon: '🏷️', match: (p) => p.startsWith('/categories') },
+            { to: '/more', label: 'Lainnya', icon: '☰', match: (p) => MORE.some((x) => p.startsWith(x)) },
+          ].map((m) => {
+            const active = m.match(pathname)
+            return (
+              <Link key={m.to} to={m.to} className="relative flex flex-col items-center justify-center gap-0.5 py-2">
+                {active && <span className="absolute top-0 h-0.5 w-8 rounded-full bg-violet-600" />}
+                <span className={`text-2xl leading-none transition-transform ${active ? 'scale-110' : 'opacity-60 grayscale'}`}>
+                  {m.icon}
+                </span>
+                <span className={`text-[10px] ${active ? 'font-semibold' : 'text-gray-500'}`}>{m.label}</span>
+              </Link>
+            )
+          })}
+        </div>
+      </nav>
 
       <div className="min-w-0 flex-1">
         <header className="sticky top-0 z-20 flex items-center gap-3 border-b bg-white px-4 py-3 md:px-6">
